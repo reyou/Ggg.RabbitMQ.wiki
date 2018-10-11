@@ -1,11 +1,11 @@
 ***
 1. https://www.rabbitmq.com/tutorials/tutorial-two-dotnet.html
 ***
-Start RabbitMQ Server
+Start RabbitMQ Server - Powershell
 ```
-C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.3\sbin
-$ rabbitmq-server —start
-http://localhost:15672/#/
+cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.3\sbin"
+Start-Process "rabbitmq-server" "—start"
+Start-Process "chrome" "http://localhost:15672/#/"
 ```
 ***
 https://www.rabbitmq.com/tutorials/tutorial-three-dotnet.html
