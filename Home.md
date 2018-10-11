@@ -4,7 +4,7 @@
 Start RabbitMQ Server
 ```
 C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.3\sbin
-rabbitmq-server —start
+$ rabbitmq-server —start
 http://localhost:15672/#/
 ```
 ***
