@@ -28,3 +28,6 @@ The default exchange is implicitly bound to every queue, with a routing key equa
 ![](https://res.cloudinary.com/foodception/image/upload/v1539282520/Ggg.Github/Ggg.RabbitMQ/Capture.png)
 
 ***
+### Queue hello in virtual host /
+![](https://res.cloudinary.com/foodception/image/upload/v1539282752/Ggg.Github/Ggg.RabbitMQ/Capture_2.png)
+***
