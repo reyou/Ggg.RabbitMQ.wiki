@@ -22,3 +22,9 @@ Should it be appended to many queues? Or should it get discarded. The rules for 
 ***
 Two things are required to make sure that messages aren't lost: **we need to mark both the queue and messages as durable**.
 ***
+### Default exchange
+The default exchange is implicitly bound to every queue, with a routing key equal to the queue name. It is not possible to explicitly bind to, or unbind from the default exchange. It also cannot be deleted.
+
+![](https://res.cloudinary.com/foodception/image/upload/v1539282520/Ggg.Github/Ggg.RabbitMQ/Capture.png)
+
+***
