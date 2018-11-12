@@ -16,6 +16,12 @@ Start-Process "chrome" "http://localhost:15672/#/"
 ```
 ```
 $ get-service | Where-Object {$_.Name.Contains("Rabbit")} | format-list
+
+Name                : RabbitMQ
+DisplayName         : RabbitMQ
+```
+```
+$ restart-service RabbitMQ
 ```
 ***
 https://www.rabbitmq.com/tutorials/tutorial-three-dotnet.html
