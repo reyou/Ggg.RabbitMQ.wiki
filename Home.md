@@ -4,6 +4,7 @@
 Start RabbitMQ Server - Powershell
 ```
 RabbitMQ-Start.ps1
+$ Set-ExecutionPolicy RemoteSigned
 ```
 ```
 cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin"
