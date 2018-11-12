@@ -39,6 +39,9 @@ Commands:
 
 <timeout> - operation timeout in seconds. Default is "infinity".
 ```
+```
+$ .\rabbitmq-plugins enable rabbitmq_management
+```
 ### list
 ```
 C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin> .\rabbitmq-plugins list
