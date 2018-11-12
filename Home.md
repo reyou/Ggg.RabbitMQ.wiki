@@ -1,6 +1,9 @@
 ***
 1. https://www.rabbitmq.com/tutorials/tutorial-two-dotnet.html
 ***
+localhost
+  * http://localhost:15672/#/
+***
 Start RabbitMQ Server - Powershell
 ```
 RabbitMQ-Start.ps1
@@ -10,6 +13,9 @@ $ Set-ExecutionPolicy RemoteSigned
 cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin"
 Start-Process "rabbitmq-server" "—start"
 Start-Process "chrome" "http://localhost:15672/#/"
+```
+```
+$ get-service | Where-Object {$_.Name.Contains("Rabbit")} | format-list
 ```
 ***
 https://www.rabbitmq.com/tutorials/tutorial-three-dotnet.html
