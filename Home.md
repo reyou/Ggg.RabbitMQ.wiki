@@ -3,7 +3,7 @@
 ***
 Start RabbitMQ Server - Powershell
 ```
-cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.3\sbin"
+cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin"
 Start-Process "rabbitmq-server" "—start"
 Start-Process "chrome" "http://localhost:15672/#/"
 ```
