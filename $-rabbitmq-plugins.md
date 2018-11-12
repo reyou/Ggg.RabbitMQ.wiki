@@ -1,4 +1,6 @@
 ***
+* https://stackoverflow.com/questions/31761494/unable-to-access-rabbitmq-admin-page-of-rabbitmq-server-running-on-a-debian-whee
+***
 ```
 C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin> .\rabbitmq-plugins list
 ```
