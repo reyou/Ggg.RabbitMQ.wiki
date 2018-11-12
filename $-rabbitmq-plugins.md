@@ -1,10 +1,48 @@
 ***
 * https://stackoverflow.com/questions/31761494/unable-to-access-rabbitmq-admin-page-of-rabbitmq-server-running-on-a-debian-whee
 ***
+
+### help
+```
+C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin> .\rabbitmq-plugins
+
+Usage:
+rabbitmq-plugins [-n <node>] [-l] [-q] <command> [<command options>]
+
+General options:
+    -n node
+    -q quiet
+    -l longnames
+
+Default node is "rabbit@server", where `server` is the local hostname. On a host
+named "server.example.com", the node name of the RabbitMQ Erlang node will
+usually be rabbit@server (unless RABBITMQ_NODENAME has been set to some
+non-default value at broker startup time). The output of hostname -s is usually
+the correct suffix to use after the "@" sign. See rabbitmq-server(1) for
+details of configuring the RabbitMQ broker.
+
+Quiet output mode is selected with the "-q" flag. Informational messages are
+suppressed when quiet mode is in effect.
+
+If RabbitMQ broker uses long node names for erlang distribution, "longnames"
+option should be specified.
+
+Some commands accept an optional virtual host parameter for which
+to display results. The default value is "/".
+
+Commands:
+    disable <plugin>|--all [--offline] [--online]
+    enable <plugin>|--all [--offline] [--online]
+    help <command>
+    list [pattern] [--verbose] [--minimal] [--enabled] [--implicitly-enabled]
+    set [<plugin>] [--offline] [--online]
+
+<timeout> - operation timeout in seconds. Default is "infinity".
+```
+### list
 ```
 C:\Program Files\RabbitMQ Server\rabbitmq_server-3.7.8\sbin> .\rabbitmq-plugins list
-```
-```
+
 Listing plugins with pattern ".*" ...
  Configured: E = explicitly enabled; e = implicitly enabled
  | Status: [failed to contact rabbit@DESKTOP-7FSO87R - status not shown]
