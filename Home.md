@@ -54,3 +54,12 @@ It is not possible to explicitly bind to, or unbind from the default exchange. *
 ### Message acknowledgment
 If a consumer dies (its channel is closed, connection is closed, or TCP connection is lost) without sending an ack, RabbitMQ will understand that a message wasn't processed fully and will re-queue it. If there are other consumers online at the same time, it will then quickly redeliver it to another consumer. That way you can be sure that no message is lost, even if the workers occasionally die.
 ***
+### Forgotten acknowledgment
+It's a **common mistake to miss the BasicAck**. It's an easy error, but the consequences are **serious**. Messages will be redelivered when your client quits (which may look like random redelivery), but RabbitMQ will **eat more and more memory** as it won't be able to release any unacked messages.
+
+In order to debug this kind of mistake you can use rabbitmqctl to print the messages_unacknowledged field:  
+`$ sudo rabbitmqctl list_queues name messages_ready messages_unacknowledged`
+
+On Windows, drop the sudo:  
+`$ rabbitmqctl.bat list_queues name messages_ready messages_unacknowledged`
+***
