@@ -76,7 +76,7 @@ What happens if we break our contract and send a message with one or four words,
 
 On the other hand "**lazy.orange.male.rabbit**", even though it has four words, **will match the last binding** and will be delivered to the second queue.
 
-
+![](https://i.imgur.com/yzu1z4r.png)
 
 
 
