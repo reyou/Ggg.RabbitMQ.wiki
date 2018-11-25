@@ -8,10 +8,10 @@ In the .NET client, when we supply no parameters to QueueDeclare() we create a n
 var queueName = channel.QueueDeclare().QueueName;
 ```
 
-### Fanout
+### Fanout exchange
 The fanout exchange is very simple. As you can probably guess from the name, **it just broadcasts all the messages it receives to all the queues it knows**. And that's exactly what we need for our logger.
 
-### Direct 
+### Direct exchange
 * https://www.rabbitmq.com/tutorials/tutorial-four-dotnet.html
 
 Our logging system from the previous tutorial broadcasts all messages to all consumers. We want to extend that to allow filtering messages based on their severity. For example we may want the script which is writing log messages to the disk to only receive critical errors, and not waste disk space on warning or info log messages.
@@ -37,4 +37,46 @@ It is perfectly legal to bind multiple queues with the same binding key. In our 
 Another Example:
 
 ![](https://www.rabbitmq.com/img/tutorials/python-four.png)
+
+### Topic exchange
+
+* https://www.rabbitmq.com/tutorials/tutorial-five-dotnet.html
+
+Topic exchange is **powerful and can behave like other exchanges**.
+
+When a queue is bound with "#" (hash) binding key - **it will receive all the messages**, regardless of the routing key - like in fanout exchange.
+
+When special characters "*" (star) and "#" (hash) aren't used in bindings, the topic exchange **will behave just like a direct one**.
+
+Messages sent to a topic exchange can't have an arbitrary routing_key - it must be a list of words, **delimited by dots**. The words can be anything, but usually they specify some features connected to the message. A few valid routing key examples: "**stock.usd.nyse**", "**nyse.vmw**", "**quick.orange.rabbit**". There can be as many words in the routing key as you like, up to the limit of 255 bytes.
+
+The binding key must also be in the same form. The logic behind the topic exchange is similar to a direct one - **a message sent with a particular routing key will be delivered to all the queues that are bound with a matching binding key**. However there are two important special cases for binding keys:
+
+`*` (star) can substitute for exactly one word.  
+`#` (hash) can substitute for zero or more words.  
+It's easiest to explain this in an example:
+
+![](https://www.rabbitmq.com/img/tutorials/python-five.png)
+
+In this example, we're going to send messages which all describe animals. The messages will be sent with a routing key that consists of three words (two dots). The first word in the routing key will describe **speed**, second a **colour** and third a **species**: "<speed>.<colour>.<species>".
+
+We created three bindings: Q1 is bound with binding key "*.orange.*" and Q2 with "*.*.rabbit" and "lazy.#".
+
+These bindings can be summarised as:
+
+Q1 is interested in all the orange animals.  
+Q2 wants to hear everything about rabbits, and everything about lazy animals.  
+
+* A message with a routing key set to "**quick.orange.rabbit**" **will be delivered to both queues**. 
+* Message "**lazy.orange.elephant**" also will go to both of them. 
+* On the other hand "**quick.orange.fox**" will only go to the first queue, and "**lazy.brown.fox**" only to the second. 
+* "**lazy.pink.rabbit**" will be delivered to the second queue only once, even though it matches two bindings. "**quick.brown.fox**" doesn't match any binding so it will be discarded.
+
+What happens if we break our contract and send a message with one or four words, like "**orange**" or "**quick.orange.male.rabbit**"? Well, these messages won't match any bindings and **will be lost**.
+
+On the other hand "**lazy.orange.male.rabbit**", even though it has four words, **will match the last binding** and will be delivered to the second queue.
+
+
+
+
 
