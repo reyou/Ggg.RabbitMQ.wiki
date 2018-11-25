@@ -20,3 +20,11 @@ We were using a fanout exchange, which doesn't give us much flexibility - it's o
 
 We will use a direct exchange instead. **The routing algorithm behind a direct exchange is simple - a message goes to the queues whose binding key exactly matches the routing key of the message**.
 
+To illustrate that, consider the following setup:
+
+![](https://www.rabbitmq.com/img/tutorials/direct-exchange.png)
+
+In this setup, we can see the **direct exchange X with two queues bound to it**. The first queue is bound with binding key **orange**, and the second has two bindings, one with binding key **black** and the other one with **green**.
+
+In such a setup a message published to the exchange with a routing key **orange will be routed to queue Q1**. Messages with a routing key of **black or green will go to Q2**. **All other** messages will be **discarded**.
+
