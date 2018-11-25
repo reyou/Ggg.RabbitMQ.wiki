@@ -34,5 +34,7 @@ It is perfectly legal to bind multiple queues with the same binding key. In our 
 
 ![](https://www.rabbitmq.com/img/tutorials/direct-exchange-multiple.png)
 
+Another Example:
 
+![](https://www.rabbitmq.com/img/tutorials/python-four.png)
 
