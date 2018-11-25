@@ -28,3 +28,11 @@ In this setup, we can see the **direct exchange X with two queues bound to it**.
 
 In such a setup a message published to the exchange with a routing key **orange will be routed to queue Q1**. Messages with a routing key of **black or green will go to Q2**. **All other** messages will be **discarded**.
 
+#### Direct - Multiple bindings
+
+It is perfectly legal to bind multiple queues with the same binding key. In our example we could add a binding between X and Q1 with binding key black. In that case, the direct exchange will behave like fanout and **will broadcast the message to all the matching queues**. A message with routing key black will be delivered to both Q1 and Q2.
+
+![](https://www.rabbitmq.com/img/tutorials/direct-exchange-multiple.png)
+
+
+
