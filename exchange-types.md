@@ -8,10 +8,10 @@ In the .NET client, when we supply no parameters to QueueDeclare() we create a n
 var queueName = channel.QueueDeclare().QueueName;
 ```
 
-### Fanout exchange
+## Fanout exchange
 The fanout exchange is very simple. As you can probably guess from the name, **it just broadcasts all the messages it receives to all the queues it knows**. And that's exactly what we need for our logger.
 
-### Direct exchange
+## Direct exchange
 * https://www.rabbitmq.com/tutorials/tutorial-four-dotnet.html
 
 Our logging system from the previous tutorial broadcasts all messages to all consumers. We want to extend that to allow filtering messages based on their severity. For example we may want the script which is writing log messages to the disk to only receive critical errors, and not waste disk space on warning or info log messages.
@@ -38,7 +38,7 @@ Another Example:
 
 ![](https://www.rabbitmq.com/img/tutorials/python-four.png)
 
-### Topic exchange
+## Topic exchange
 
 * https://www.rabbitmq.com/tutorials/tutorial-five-dotnet.html
 
