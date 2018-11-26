@@ -23,6 +23,22 @@ For example, when you declare a queue with the name of "**search-indexing-online
 ## Fanout exchange
 The fanout exchange is very simple. As you can probably guess from the name, **it just broadcasts all the messages it receives to all the queues it knows**. And that's exactly what we need for our logger.
 
+A fanout exchange routes messages to all of the queues that are bound to it and the **routing key is ignored**. If N queues are bound to a fanout exchange, when a new message is published to that exchange a copy of the message is delivered to all N queues. Fanout exchanges are **ideal for the broadcast** routing of messages.
+
+Because a fanout exchange delivers a copy of a message to every queue bound to it, its **use cases** are quite similar:
+
+1. Massively multiplayer online (MMO) games can use it for **leaderboard updates** or other global events
+1. Sport news sites can use fanout exchanges for **distributing score updates** to mobile clients in near real-time
+1. Distributed systems can broadcast various state and **configuration updates**
+1. Group chats can distribute messages between participants using a fanout exchange (although AMQP does not have a built-in concept of presence, so **XMPP** may be a better choice)
+
+* https://xmpp.org/
+
+A fanout exchange can be represented graphically as follows: 
+exchange delivering messages to three queues
+
+![](https://www.rabbitmq.com/img/tutorials/intro/exchange-fanout.png)
+
 ## Direct exchange
 * https://www.rabbitmq.com/tutorials/tutorial-four-dotnet.html
 
