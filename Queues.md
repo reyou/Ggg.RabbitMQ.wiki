@@ -14,4 +14,7 @@ Queue names starting with "**amq.**" are reserved for internal use by the broker
 
 **Durability** of a queue does not make messages that are routed to that queue durable. If broker is taken down and then brought back up, durable queue will be re-declared during broker startup, however, **only persistent messages will be recovered**.
 
+If AMQP message cannot be routed to any queue (for example, because there are no bindings for the exchange it was published to) it is either dropped or returned to the publisher, depending on message attributes the publisher has set.
+
+
 
