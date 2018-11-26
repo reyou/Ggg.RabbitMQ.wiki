@@ -117,5 +117,21 @@ On the other hand "**lazy.orange.male.rabbit**", even though it has four words, 
 
 ![](https://i.imgur.com/yzu1z4r.png)
 
+Example uses:
+
+1. Distributing data relevant to **specific geographic location**, for example, points of sale
+1. Background task processing done by **multiple workers**, each capable of handling specific set of tasks
+1. **Stocks price updates** (and updates on other kinds of financial data)
+1. **News updates that involve categorization** or tagging (for example, only for a particular sport or team)
+1. Orchestration of services of different kinds in the cloud
+1. **Distributed architecture/OS-specific software builds** or packaging where each builder can handle only one architecture or OS
+
+### Headers Exchange
+
+A headers exchange is **designed for routing on multiple attributes** that are more easily expressed as message headers than a routing key. **Headers exchanges ignore the routing key attribute**. Instead, the **attributes used for routing are taken from the headers attribute**. A message is considered matching if the value of the header equals the value specified upon binding.
+
+It is possible to **bind a queue to a headers exchange using more than one header for matching**. In this case, the broker needs one more piece of information from the application developer, namely, should it consider messages with any of the headers matching, or all of them? This is what the "**x-match**" binding argument is for. When the "x-match" argument is set to "**any**", just one matching header value is sufficient. Alternatively, setting "x-match" to "**all**" mandates that all the values must match.
+
+**Headers exchanges can be looked upon as "direct exchanges on steroids"**. Because they route based on header values, they can be used as direct exchanges where the routing key does not have to be a string; it could be an integer or a hash (dictionary) for example.
 
 
