@@ -13,11 +13,29 @@ In the .NET client, when we supply no parameters to QueueDeclare() we create a n
 var queueName = channel.QueueDeclare().QueueName;
 ```
 
+## Default Exchange
+* https://www.rabbitmq.com/tutorials/amqp-concepts.html#exchange-default
+
+The default exchange is a direct exchange with no name (empty string) **pre-declared by the broker**. It has one special property that makes it very useful for simple applications: **every queue that is created is automatically bound to it with a routing key which is the same as the queue name**.
+
+For example, when you declare a queue with the name of "**search-indexing-online**", the AMQP 0-9-1 broker will bind it to the default exchange using "**search-indexing-online**" as the routing key. Therefore, a message published to the default exchange with the routing key "**search-indexing-online**" will be routed to the queue "**search-indexing-online**". In other words, the default exchange makes it seem like it is possible to deliver messages directly to queues, even though **that is not technically what is happening**.
+
 ## Fanout exchange
 The fanout exchange is very simple. As you can probably guess from the name, **it just broadcasts all the messages it receives to all the queues it knows**. And that's exactly what we need for our logger.
 
 ## Direct exchange
 * https://www.rabbitmq.com/tutorials/tutorial-four-dotnet.html
+
+1. A **queue binds to the exchange** with a routing key K
+1. When a new message with routing key R arrives at the direct exchange, 
+the exchange routes it to the queue if K = R
+
+Direct exchanges are **often used to distribute tasks between multiple workers** (instances of the same application) in a round robin manner. When doing so, it is important to understand that, in AMQP 0-9-1, **messages are load balanced between consumers and not between queues**.
+
+A direct exchange can be represented graphically as follows: 
+exchange delivering messages to  queues based on routing key
+
+![](https://www.rabbitmq.com/img/tutorials/intro/exchange-direct.png)
 
 Our logging system from the previous tutorial broadcasts all messages to all consumers. We want to extend that to allow filtering messages based on their severity. For example we may want the script which is writing log messages to the disk to only receive critical errors, and not waste disk space on warning or info log messages.
 
