@@ -16,4 +16,9 @@ AMQP 0-9-1 brokers provide **four exchange types**:
 
 ![](https://i.imgur.com/s4kJrCh.png)
 
+***
+Consumer applications – applications that receive and process messages – may occasionally fail to process individual messages or will sometimes just crash. There is also the possibility of network issues causing problems. This raises a question: **when should the AMQP broker remove messages from queues**? The AMQP 0-9-1 specification proposes two choices:
+
+1. After **broker sends a message to an application** (using either basic.deliver or basic.get-ok AMQP methods).
+1. After **the application sends back an acknowledgement** (using basic.ack AMQP method).
 
