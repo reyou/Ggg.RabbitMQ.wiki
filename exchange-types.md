@@ -1,6 +1,11 @@
 * https://www.rabbitmq.com/tutorials/tutorial-three-dotnet.html
 
-There are a few exchange types available: **direct, topic, headers and fanout**.
+There are a few exchange types available: 
+
+1. direct
+2. topic
+3. headers 
+4. fanout
 
 In the .NET client, when we supply no parameters to QueueDeclare() we create a non-durable, exclusive, autodelete queue with a generated name:
 
